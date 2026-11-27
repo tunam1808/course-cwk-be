@@ -8,6 +8,7 @@ import courseRoutes from "./routes/course.routes";
 import progressRoutes from "./routes/progress.routes";
 import videoRoutes from "./routes/video.routes";
 import introRoute from "./routes/intro.router";
+import newPageRouter from "./routes/landingpage-intro.router"; // router cho landing page mới
 import countdownRouter from "./routes/countdown.router";
 import resourceRoutes from "./routes/resource.routes";
 import scheduleRoutes from "./routes/schedule.router";
@@ -40,6 +41,7 @@ app.use("/api/courses", courseRoutes);
 app.use("/api/progress", progressRoutes);
 app.use("/api/videos", videoRoutes);
 app.use("/api/intro", introRoute);
+app.use("/api/new-page", newPageRouter);
 app.use("/api/countdown", countdownRouter);
 app.use("/api", resourceRoutes);
 app.use("/api/schedule", scheduleRoutes);

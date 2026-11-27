@@ -371,3 +371,42 @@ model StudentScoreLog {
   @@index([scheduleItemId])
   @@map("student_score_log")
 }
+
+// ── PAGE MỚI: NGÀNH NGHỀ ────────────────────────────────────────────
+model Industry {
+  id        Int            @id @default(autoincrement())
+  name      String         @unique
+  videos    NewPageVideo[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@map("industry")
+}
+
+// ── PAGE MỚI: VIDEO INTRO + VIDEO MẪU ───────────────────────────────
+// Video intro : introKey = 1,    industryId = null
+// Video mẫu   : introKey = null, industryId = id của ngành
+model NewPageVideo {
+  id         Int       @id @default(autoincrement())
+  videoId    String    @unique // videoId trên Bunny
+  title      String // tên file gốc
+  fileSize   Float? // bytes
+  introKey   Int?      @unique // chỉ nhận 1 hoặc null => tối đa 1 intro
+  industryId Int?
+  industry   Industry? @relation(fields: [industryId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([industryId])
+  @@map("new_page_video")
+}
+
+// ── PAGE MỚI: ẢNH FEEDBACK KHÁCH HÀNG ───────────────────────────────
+model CustomerFeedback {
+  id        Int      @id @default(autoincrement())
+  imageKey  String   @unique // đường dẫn trên Bunny, vd: "feedback/uuid.jpg"
+  imageUrl  String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@map("customer_feedback")
+}
